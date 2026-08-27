@@ -21,6 +21,16 @@ words.
 | Hand reaching down from the top post to grab the product below | over | product-first, short, very readable |
 | Person falling full-frame | through | limbs break first; only if the reference demands it |
 
+**Discrete subjects default to going behind the bar more than liquids do.**
+A person, a car, or a dropped object is a single solid shape the model can
+slot in front of OR behind the bar plane; a pour or a waterfall is a
+continuous mass that has nowhere else to go. Spell out the in-front clause
+hardest on discrete subjects (`references/prompt-template.md`): every
+ACTION line for a person or object states the crossing direction in full,
+not the shortened phrasing that gets away with it on a liquid. See
+`references/checks.md`, "Occlusion direction", for why this only gets
+caught by eye, never by the timing metrics.
+
 **Known limit: small-in-frame rappelling/climbing subjects on seedance-2.0
 at 6s.** These subjects hover 3.5-4s before crossing on seedance-2.0,
 confirmed across two providers (Arcads and kie.ai), fresh stills each time,

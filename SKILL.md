@@ -25,6 +25,17 @@ placed into the first frame as a flat graphic. The subject sits above it.
 The video model animates the subject driving, pouring, or falling in front
 of the bar, the same way it would animate anything else in the frame.
 
+### Hard rule: the subject crosses in front of the bar, always
+
+The subject travels between the bar and the camera. It covers the bar's
+text and icons where it overlaps, the whole time it is crossing. A take
+where the subject passes behind the bar is a failed take, full stop, no
+matter how clean the timing or the physics is otherwise. Fast contact and
+a perfect landing do not save a take that goes behind the bar; that take
+is dead and gets rolled again, not shipped. (Rappel v3 passed every
+timing check and still failed on sight because the climber went behind
+the bar; see `references/checks.md`, "In front".)
+
 ## It is an ad, not a demo
 
 The crossing is the pattern interrupt; the brand is why it exists. Before
@@ -143,4 +154,8 @@ in at the bar line. That single PNG is the only input the video model needs.
 9. A stream is the same width above and below the bar. If it swells,
    thins, or splits at the bar, the take is dead (gate: width).
 10. The bar's "Liked by" name is made up. Never a real account.
+11. The subject crosses in front of the bar, between the bar and the
+    camera, and visibly covers the bar's text where it overlaps. Behind-the-
+    bar is a failed take, not a variant: it gets rolled again regardless of
+    timing or physics, never shipped.
 

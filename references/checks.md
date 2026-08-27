@@ -25,6 +25,7 @@ directly.
 | Bar still | bar region differs from the start frame by < 6 gray levels in subject-free frames | diff the bar region at t=0 and t=end |
 | Bar sharp | text at t=end as legible as t=0 | crop the caption line at 2x, both ends |
 | First contact | subject touches y=880 by t=2.0s (target 1.2s) | scrub |
+| Occlusion direction | at every crossing frame the subject's pixels sit on top of the bar band; the bar's text and icons are covered where they overlap; the subject never appears behind the bar | eye only, at every crossing frame, 2x |
 | In front | subject and its smoke/splash cover the bar's text; nothing shows through the subject body | 2x crop of every crossing frame |
 | No camera move | ground texture away from the subject shifts < 2px over the clip | phase-correlate two textured patches |
 | Physics: weight | a falling subject speeds up as it falls (later frames move more pixels than earlier ones); it never drifts sideways without cause | measure the subject's y at 4 evenly spaced crossing frames |
@@ -35,6 +36,19 @@ directly.
 | Target motion | when the landing target is a person or product, it moves (mouth opens, head tilts, doughnut takes the glaze) | eval_take.py --target |
 | No stall | a falling subject never slows or hovers; bar-top to bar-bottom in under 0.5s | scrub the crossing frame by frame |
 | Event complete | the landing / pool / shatter happens on screen before the clip ends | watch to the end |
+
+## Occlusion direction overrides every other PASS
+
+`eval_take.py`'s diff-based checks measure contact TIME, not contact
+DIRECTION: a subject that arrives on schedule but slides behind the bar
+scores identically to one that crosses in front of it. Rappel v3 passed
+every timing check and still failed because the climber went behind the
+bar. Occlusion direction is not machine-checkable; the eye is the gate,
+every time, no exceptions. Step through the crossing frames at 2x and
+confirm the subject's pixels sit ON TOP of the bar band, covering the text
+where they overlap. If the subject goes behind the bar at any point during
+the crossing, the take is dead, even if every other check in the table
+above is a clean PASS.
 
 ## When a take fails
 
